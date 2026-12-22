@@ -1,0 +1,349 @@
+/* =========================================
+   THE ABYSS — TYPOGRAPHY SYSTEM
+   Bebas Neue + Space Grotesk + Pretendard
+========================================= */
+
+/* GOOGLE FONTS */
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&display=swap");
+
+/* =========================================
+   FONT VARIABLES
+========================================= */
+
+:root {
+    --font-display: "Bebas Neue", sans-serif;
+    --font-english: "Space Grotesk", sans-serif;
+    --font-korean: "Pretendard", "Noto Sans KR", sans-serif;
+    --font-system: "Space Grotesk", monospace;
+}
+
+/* =========================================
+   GLOBAL TYPOGRAPHY
+========================================= */
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-korean);
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: -0.025em;
+    word-break: keep-all;
+}
+
+/* =========================================
+   DISPLAY / HERO TITLES
+========================================= */
+
+.hero h1,
+.hero-copy h1,
+.hero-title,
+.page-heading h1,
+.section-title,
+.display-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+}
+
+/* THE ABYSS OUTLINE STYLE */
+.hero h1 {
+    font-weight: 400;
+}
+
+/* =========================================
+   ENGLISH HEADINGS
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-english);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+}
+
+/* Hero title override */
+.hero h1,
+.hero-copy h1,
+.hero-title,
+.display-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.025em;
+}
+
+/* =========================================
+   SECTION / PAGE HEADINGS
+========================================= */
+
+.section-heading h2,
+.page-heading h1,
+.detail-hero h1,
+.detail-section h2,
+.panel h2,
+.panel h3,
+.work-card h3 {
+    font-family: var(--font-english);
+    font-weight: 600;
+}
+
+/* =========================================
+   ENGLISH UI / NAVIGATION
+========================================= */
+
+.brand,
+.brand-mark,
+.global-nav a,
+.header-index,
+.eyebrow,
+.section-kicker,
+.page-number,
+.mono,
+.site-footer,
+.hero-eyebrow,
+.hero-title-sub,
+.hero-note,
+.text-link,
+.button-link,
+.panel-label,
+.card-index,
+.timeline-date,
+.skill-chip,
+.category-button,
+.work-meta,
+.card-cta,
+.detail-meta span,
+.contact-item span,
+.back-link,
+.cinematic-intro__skip {
+    font-family: var(--font-english);
+    font-weight: 500;
+}
+
+/* Navigation */
+.global-nav a {
+    font-size: 10px;
+    font-weight: 500;
+}
+
+/* =========================================
+   KOREAN HEADINGS
+========================================= */
+
+.about-intro h2,
+.info-card h3,
+.timeline-content strong,
+.contact-info strong {
+    font-family: var(--font-korean);
+    font-weight: 600;
+}
+
+/* =========================================
+   KOREAN BODY CONTENT
+========================================= */
+
+p,
+li,
+.description,
+.project-description,
+.about-copy,
+.contact-copy,
+.info-card p,
+.panel-copy,
+.section-heading p,
+.timeline-content span,
+.resume-row p,
+.work-card p,
+.lead {
+    font-family: var(--font-korean);
+    font-weight: 400;
+    line-height: 1.75;
+    letter-spacing: -0.025em;
+}
+
+/* Secondary text */
+small,
+.caption,
+.helper-text,
+.form-note,
+.empty-state {
+    font-family: var(--font-korean);
+    font-weight: 300;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button,
+.primary-button,
+.secondary-button,
+.category-button {
+    font-family: var(--font-english);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* =========================================
+   FORM ELEMENTS
+========================================= */
+
+input,
+textarea,
+select,
+.form-grid input,
+.form-grid textarea {
+    font-family: var(--font-korean);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+
+/* Form labels */
+.form-grid label {
+    font-family: var(--font-korean);
+    font-weight: 500;
+}
+
+/* =========================================
+   SYSTEM / NUMBERS / CODE
+========================================= */
+
+code,
+.system-text,
+.system-time,
+.menu-number,
+.project-number,
+.data-value,
+.page-number,
+.header-index {
+    font-family: var(--font-system);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   ENGLISH / KOREAN LANGUAGE OVERRIDE
+========================================= */
+
+:lang(en) {
+    font-family: var(--font-english);
+}
+
+:lang(ko) {
+    font-family: var(--font-korean);
+}
+
+/* =========================================
+   TEXT SELECTION
+========================================= */
+
+::selection {
+    color: #ffffff;
+    background: rgba(72, 190, 210, 0.38);
+}
+
+/* =========================================
+   THE ABYSS — TYPOGRAPHY SCALE
+========================================= */
+
+/* HERO TITLE */
+.hero h1 {
+    font-size: clamp(64px, 9vw, 136px);
+    line-height: 0.96;
+}
+
+/* HERO SUBTITLE */
+.hero-title-sub {
+    font-size: 12px;
+    letter-spacing: 0.24em;
+}
+
+/* PAGE HEADINGS */
+h1 {
+    font-size: clamp(48px, 6.5vw, 76px);
+}
+
+/* SECTION HEADINGS */
+h2 {
+    font-size: clamp(32px, 3.5vw, 42px);
+}
+
+/* CARD / SMALL HEADINGS */
+h3 {
+    font-size: 16px;
+}
+
+/* BODY TEXT */
+p,
+li,
+.description,
+.project-description,
+.about-copy,
+.contact-copy {
+    font-size: 14px;
+}
+
+/* LEAD TEXT */
+.lead {
+    font-size: clamp(16px, 1.6vw, 19px);
+}
+
+/* NAVIGATION */
+.global-nav a {
+    font-size: 11px;
+}
+
+/* EYEBROW / SECTION LABEL */
+.eyebrow,
+.section-kicker {
+    font-size: 10px;
+}
+
+/* CARD DESCRIPTION */
+.work-card p,
+.info-card p,
+.panel-copy {
+    font-size: 12px;
+}
+
+/* SYSTEM / META TEXT */
+.page-number,
+.header-index,
+.work-meta,
+.card-cta,
+.detail-meta span {
+    font-size: 9px;
+}
+
+/* BUTTONS */
+.text-link,
+.button-link {
+    font-size: 11px;
+}
+
+/* FOOTER */
+.site-footer {
+    font-size: 9px;
+}
+
+/* FORM */
+.form-grid label {
+    font-size: 10px;
+}
+
+.form-grid input,
+.form-grid textarea {
+    font-size: 13px;
+}

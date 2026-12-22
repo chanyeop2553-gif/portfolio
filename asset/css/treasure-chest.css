@@ -1,0 +1,2362 @@
+/* ========================================
+   THE ABYSS
+   ANCIENT TREASURE CHEST SYSTEM
+   Complete CSS Replacement
+======================================== */
+
+/* ========================================
+   HIDDEN ELEMENTS
+======================================== */
+
+.treasure-exploration [hidden],
+.work-list-single[hidden],
+.treasure-reveal[hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   EXPLORATION AREA
+======================================== */
+
+.treasure-exploration {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    padding: 40px 0 100px;
+    color: #e8f3f7;
+}
+
+/* ========================================
+   INTRODUCTION
+======================================== */
+
+.treasure-intro {
+    margin: 0 auto 65px;
+    text-align: center;
+}
+
+.treasure-intro > span {
+    display: block;
+    margin-bottom: 14px;
+    color: #a6c6d3;
+    font:
+        11px/1.5 "DM Mono",
+        monospace;
+    letter-spacing: 0.3em;
+}
+
+.treasure-intro h2 {
+    margin: 0;
+    color: #eaf5f8;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+}
+
+.treasure-intro p {
+    margin-top: 16px;
+    color: rgba(213, 230, 238, 0.65);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+}
+
+/* ========================================
+   FIXED TREASURE STAGE
+======================================== */
+
+.treasure-grid {
+    --cw: max(100vw, calc(100svh * 1672 / 941));
+    --ch: max(100svh, calc(100vw * 941 / 1672));
+
+    position: fixed;
+    z-index: 2;
+
+    width: var(--cw);
+    height: var(--ch);
+
+    left: calc((100vw - var(--cw)) * 0.5);
+    top: calc((100svh - var(--ch)) * 0.42);
+
+    display: block;
+    max-width: none;
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+    pointer-events: none;
+}
+
+/* ========================================
+   CHEST BUTTON
+======================================== */
+
+.treasure-grid .treasure-chest {
+    position: absolute;
+    left: var(--chest-left);
+    top: var(--chest-top);
+    z-index: 5;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    width: 170px;
+    max-width: none;
+    min-width: 0;
+
+    scale: var(--chest-scale, 1);
+
+    padding: 5px;
+    box-sizing: border-box;
+
+    appearance: none;
+    color: inherit;
+    font: inherit;
+    text-align: center;
+
+    cursor: pointer;
+    pointer-events: auto;
+
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 50%;
+    box-shadow: none !important;
+
+    transform: translate(-50%, -50%) rotate(var(--chest-tilt, 0deg));
+
+    transform-origin: center bottom;
+
+    transition:
+        transform 0.4s ease,
+        filter 0.4s ease;
+}
+
+.treasure-grid .treasure-chest:hover {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+
+    transform: translate(-50%, calc(-50% - 9px)) rotate(var(--chest-tilt, 0deg));
+
+    filter: brightness(1.08);
+}
+
+/* ========================================
+   DESKTOP CHEST POSITIONS
+======================================== */
+
+.treasure-grid .treasure-chest:nth-child(1) {
+    --chest-left: 8%;
+    --chest-top: 43.6%;
+    --chest-tilt: 38deg;
+}
+
+.treasure-grid .treasure-chest:nth-child(2) {
+    --chest-left: 24.7%;
+    --chest-top: 56.6%;
+    --chest-tilt: 24deg;
+    --chest-scale: 0.93;
+}
+
+.treasure-grid .treasure-chest:nth-child(3) {
+    --chest-left: 3.6%;
+    --chest-top: 60.7%;
+    --chest-tilt: 40deg;
+}
+
+.treasure-grid .treasure-chest:nth-child(4) {
+    --chest-left: 33.7%;
+    --chest-top: 69.8%;
+    --chest-tilt: 10deg;
+    --chest-scale: 0.94;
+}
+
+.treasure-grid .treasure-chest:nth-child(5) {
+    --chest-left: 16.8%;
+    --chest-top: 70.9%;
+    --chest-tilt: 5deg;
+    --chest-scale: 0.92;
+}
+
+.treasure-grid .treasure-chest:nth-child(6) {
+    --chest-left: 91.4%;
+    --chest-top: 47.3%;
+    --chest-tilt: -2deg;
+}
+
+.treasure-grid .treasure-chest:nth-child(7) {
+    --chest-left: 81%;
+    --chest-top: 69%;
+    --chest-tilt: -15deg;
+    --chest-scale: 0.95;
+}
+
+.treasure-grid .treasure-chest:nth-child(8) {
+    --chest-left: 70.9%;
+    --chest-top: 75.5%;
+    --chest-tilt: -16deg;
+}
+
+/* ========================================
+   CHEST LABELS
+======================================== */
+
+.chest-number {
+    color: #b6cbd3;
+    font:
+        11px/1 "DM Mono",
+        monospace;
+    letter-spacing: 0.2em;
+}
+
+.chest-title {
+    color: #c1d3d9;
+    font:
+        10px/1.5 "DM Mono",
+        monospace;
+    letter-spacing: 0.17em;
+
+    transition: color 0.3s ease;
+}
+
+.treasure-chest:hover .chest-title {
+    color: #e8cb8f;
+}
+
+/* ========================================
+   CHEST VISUAL BASE
+======================================== */
+
+.chest-visual {
+    position: relative;
+    display: block;
+
+    width: 156px;
+    min-width: 156px;
+    height: 112px;
+
+    margin-inline: auto;
+    flex-shrink: 0;
+
+    perspective: 700px;
+
+    filter: drop-shadow(0 8px 5px rgba(0, 0, 0, 0.65)) drop-shadow(0 17px 13px rgba(0, 0, 0, 0.5));
+}
+
+/* ========================================
+   WOODEN LID
+======================================== */
+
+.chest-lid {
+    position: absolute;
+    z-index: 2;
+
+    top: 5px;
+    left: 2%;
+
+    width: 96%;
+    height: 46px;
+
+    box-sizing: border-box;
+
+    border: 3px solid #72552e;
+    border-bottom: 4px solid #352519;
+
+    border-radius: 65px 65px 5px 5px;
+
+    background:
+        repeating-linear-gradient(
+            178deg,
+            transparent 0 5px,
+            rgba(0, 0, 0, 0.15) 6px,
+            transparent 8px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.65),
+            transparent 16%,
+            rgba(210, 166, 100, 0.16) 48%,
+            transparent 80%,
+            rgba(0, 0, 0, 0.55)
+        ),
+        linear-gradient(180deg, #76532e 0%, #49321f 48%, #241b14 100%);
+
+    box-shadow:
+        inset 0 4px 7px rgba(255, 225, 163, 0.25),
+        inset 0 -8px 10px rgba(0, 0, 0, 0.65),
+        0 4px 8px rgba(0, 0, 0, 0.65);
+
+    transform-origin: center bottom;
+    transform: rotateX(0deg);
+
+    backface-visibility: visible;
+
+    transition:
+        transform 0.85s cubic-bezier(0.22, 0.75, 0.25, 1),
+        filter 0.85s ease;
+}
+
+/* Lid highlight */
+
+.chest-lid::before {
+    content: "";
+
+    position: absolute;
+    top: 5px;
+    left: 12%;
+
+    width: 76%;
+    height: 3px;
+
+    border-radius: 5px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(245, 217, 157, 0.75),
+        rgba(255, 239, 194, 0.85),
+        transparent
+    );
+
+    box-shadow: 0 0 7px rgba(237, 193, 103, 0.35);
+}
+
+/* Brass front edge */
+
+.chest-lid::after {
+    content: "";
+
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+
+    width: 100%;
+    height: 7px;
+
+    border-top: 1px solid #d6b675;
+    border-bottom: 2px solid #49351f;
+
+    background: linear-gradient(180deg, #c4a05d, #846332 55%, #49351f);
+
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+}
+
+/* ========================================
+   WOODEN BODY
+======================================== */
+
+.chest-body {
+    position: absolute;
+    z-index: 1;
+
+    bottom: 5px;
+    left: 4%;
+
+    width: 92%;
+    height: 64px;
+
+    overflow: hidden;
+    box-sizing: border-box;
+
+    border: 3px solid #70532f;
+    border-radius: 4px 4px 9px 9px;
+
+    background:
+        repeating-linear-gradient(
+            175deg,
+            transparent 0 6px,
+            rgba(0, 0, 0, 0.18) 7px,
+            transparent 9px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.65),
+            transparent 20%,
+            rgba(211, 165, 95, 0.2) 48%,
+            transparent 78%,
+            rgba(0, 0, 0, 0.55)
+        ),
+        linear-gradient(180deg, #79522c, #49301d 55%, #241a12);
+
+    box-shadow:
+        inset 0 4px 7px rgba(255, 218, 151, 0.2),
+        inset 0 -12px 15px rgba(0, 0, 0, 0.7),
+        0 5px 9px rgba(0, 0, 0, 0.6);
+
+    transition:
+        box-shadow 0.65s ease,
+        filter 0.65s ease;
+}
+
+/* ========================================
+   AGED BRASS REINFORCEMENTS
+======================================== */
+
+.chest-body::before,
+.chest-body::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+
+    width: 11px;
+    height: 100%;
+
+    border-left: 1px solid #d0ae6c;
+    border-right: 1px solid #49351f;
+
+    background:
+        radial-gradient(ellipse at 20% 18%, rgba(43, 111, 92, 0.8), transparent 28%),
+        radial-gradient(ellipse at 85% 73%, rgba(147, 69, 34, 0.65), transparent 27%),
+        linear-gradient(90deg, #70512c, #c6a064 35%, #8d6b39 70%, #604425);
+
+    box-shadow:
+        inset 0 0 4px rgba(255, 235, 185, 0.3),
+        0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+.chest-body::before {
+    left: 19%;
+}
+
+.chest-body::after {
+    right: 19%;
+}
+
+/* ========================================
+   AGED METAL DETAILS
+======================================== */
+
+.chest-visual {
+    --metal-rust: rgba(151, 65, 34, 0.7);
+    --metal-patina: rgba(47, 119, 99, 0.65);
+}
+
+/* ========================================
+   GOLDEN LOCK
+======================================== */
+
+.chest-lock {
+    position: absolute;
+    z-index: 3;
+
+    top: 13px;
+    left: 50%;
+
+    width: 23px;
+    height: 29px;
+
+    box-sizing: border-box;
+
+    border: 2px solid #f2d18b;
+    border-radius: 4px 4px 6px 6px;
+
+    background: linear-gradient(
+        110deg,
+        #8e642d 0%,
+        #f5d58b 24%,
+        #bd8b3d 48%,
+        #f8dda0 72%,
+        #79532a 100%
+    );
+
+    transform: translateX(-50%);
+
+    box-shadow:
+        inset 0 2px 4px rgba(255, 245, 206, 0.8),
+        inset 0 -3px 4px rgba(91, 55, 20, 0.5),
+        0 0 7px rgba(235, 190, 102, 0.45),
+        0 3px 6px rgba(0, 0, 0, 0.7);
+
+    opacity: 1;
+
+    transition:
+        opacity 0.7s ease,
+        box-shadow 0.35s ease;
+}
+
+/* Keyhole */
+
+.chest-lock::after {
+    content: "";
+
+    position: absolute;
+
+    top: 9px;
+    left: 50%;
+
+    width: 5px;
+    height: 9px;
+
+    border-radius: 5px 5px 2px 2px;
+
+    background: #302113;
+
+    transform: translateX(-50%);
+}
+
+/* ========================================
+   CORROSION DETAILS
+   금속 표면의 부분적인 산화
+======================================== */
+
+/* Rust stains around brass edges */
+
+.chest-lid {
+    background:
+        radial-gradient(ellipse at 9% 88%, rgba(139, 62, 31, 0.65), transparent 20%),
+        radial-gradient(ellipse at 91% 90%, rgba(45, 115, 95, 0.5), transparent 19%),
+        repeating-linear-gradient(
+            178deg,
+            transparent 0 5px,
+            rgba(0, 0, 0, 0.15) 6px,
+            transparent 8px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.65),
+            transparent 16%,
+            rgba(210, 166, 100, 0.16) 48%,
+            transparent 80%,
+            rgba(0, 0, 0, 0.55)
+        ),
+        linear-gradient(180deg, #76532e, #49321f 48%, #241b14);
+}
+
+/* Oxidized brass front edge */
+
+.chest-lid::after {
+    background:
+        radial-gradient(ellipse at 18% 50%, rgba(47, 119, 99, 0.75), transparent 32%),
+        radial-gradient(ellipse at 82% 50%, rgba(151, 65, 34, 0.65), transparent 30%),
+        linear-gradient(180deg, #c4a05d, #846332 55%, #49351f);
+}
+
+/* ========================================
+   HOVER LIGHT
+======================================== */
+
+.treasure-grid .treasure-chest:hover .chest-visual {
+    filter: drop-shadow(0 9px 7px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 10px rgba(220, 178, 91, 0.3))
+        drop-shadow(0 0 18px rgba(203, 161, 78, 0.2));
+}
+
+.treasure-grid .treasure-chest:hover .chest-lid,
+.treasure-grid .treasure-chest:hover .chest-body {
+    filter: brightness(1.2);
+}
+
+.treasure-grid .treasure-chest:hover .chest-lock {
+    box-shadow:
+        inset 0 2px 4px rgba(255, 245, 206, 0.8),
+        0 0 12px rgba(255, 215, 120, 0.9),
+        0 0 28px rgba(255, 195, 85, 0.5),
+        0 3px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* ========================================
+   OPENING ANIMATION
+======================================== */
+
+.treasure-chest.is-open .chest-visual {
+    animation: chestUnlockShake 0.45s ease;
+}
+
+@keyframes chestUnlockShake {
+    0% {
+        transform: translateX(0) rotate(0);
+    }
+
+    15% {
+        transform: translateX(-3px) rotate(-1deg);
+    }
+
+    30% {
+        transform: translateX(3px) rotate(1deg);
+    }
+
+    45% {
+        transform: translateX(-2px) rotate(-0.5deg);
+    }
+
+    60% {
+        transform: translateX(2px) rotate(0.5deg);
+    }
+
+    100% {
+        transform: translateX(0) rotate(0);
+    }
+}
+
+/* Lid opening */
+
+.treasure-chest.is-open .chest-lid {
+    z-index: 0;
+    transform: rotateX(-105deg);
+    filter: brightness(1.3);
+}
+
+/* Lock disappears */
+
+.treasure-chest.is-open .chest-lock {
+    opacity: 0;
+}
+
+/* Golden light from inside */
+
+.treasure-chest.is-open .chest-body {
+    background:
+        radial-gradient(
+            ellipse at 50% 12%,
+            rgba(255, 239, 174, 0.98),
+            rgba(255, 192, 75, 0.55) 28%,
+            rgba(218, 139, 39, 0.2) 55%,
+            transparent 78%
+        ),
+        linear-gradient(180deg, #79522c, #49301d 55%, #241a12);
+
+    box-shadow:
+        inset 0 0 25px rgba(255, 199, 91, 0.85),
+        inset 0 3px 5px rgba(255, 225, 165, 0.3),
+        0 0 15px rgba(255, 194, 79, 0.55),
+        0 0 35px rgba(255, 178, 54, 0.3);
+
+    filter: brightness(1.3);
+}
+
+/* ========================================
+   PROJECT REVEAL PANEL
+======================================== */
+
+.treasure-reveal {
+    position: relative;
+    z-index: 3;
+
+    width: 100%;
+    max-width: 760px;
+
+    margin: 65px auto 0;
+    padding: 28px;
+
+    box-sizing: border-box;
+
+    border: 1px solid rgba(195, 169, 111, 0.35);
+    border-radius: 5px;
+
+    background: linear-gradient(145deg, rgba(15, 35, 47, 0.94), rgba(4, 14, 23, 0.97));
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+
+    animation: treasureReveal 0.55s ease both;
+}
+
+@keyframes treasureReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.treasure-reveal-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    margin-bottom: 25px;
+    padding-bottom: 17px;
+
+    border-bottom: 1px solid rgba(195, 169, 111, 0.25);
+}
+
+.treasure-reveal-heading > span {
+    color: #dfc28b;
+    font:
+        11px/1.5 "DM Mono",
+        monospace;
+    letter-spacing: 0.15em;
+}
+
+.treasure-close {
+    padding: 8px 12px;
+
+    border: 1px solid rgba(195, 169, 111, 0.35);
+    border-radius: 3px;
+
+    background: transparent;
+    color: #c8d8dd;
+
+    font:
+        10px "DM Mono",
+        monospace;
+    letter-spacing: 0.1em;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.treasure-close:hover {
+    border-color: #d6b878;
+    color: #e8cb8f;
+}
+
+/* Existing project card */
+
+.treasure-project-card {
+    width: 100%;
+}
+
+.treasure-project-card .work-card {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+/* ========================================
+   TABLET RESPONSIVE
+   768px ~ 1024px
+======================================== */
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    .treasure-exploration {
+        padding: 35px 0 70px;
+    }
+
+    .treasure-intro {
+        margin-bottom: 40px;
+    }
+
+    .treasure-grid {
+        position: relative;
+
+        left: auto;
+        top: auto;
+
+        width: 100%;
+        height: auto;
+
+        display: grid;
+        grid-template-columns: 1fr;
+
+        justify-items: center;
+        align-items: center;
+
+        gap: 24px;
+
+        margin: 0 auto;
+        padding: 0 20px;
+
+        box-sizing: border-box;
+        pointer-events: none;
+    }
+
+    .treasure-grid .treasure-chest {
+        position: relative;
+
+        left: auto;
+        top: auto;
+
+        width: 190px;
+        max-width: 100%;
+
+        margin: 0 auto;
+        padding: 5px;
+
+        scale: 1;
+
+        transform: none;
+        transform-origin: center;
+
+        pointer-events: auto;
+    }
+
+    .treasure-grid .treasure-chest:hover {
+        transform: translateY(-7px);
+    }
+
+    .treasure-reveal {
+        width: calc(100% - 40px);
+        max-width: 760px;
+
+        margin: 50px auto 0;
+    }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.treasure-chest:focus-visible,
+.treasure-close:focus-visible {
+    outline: 2px solid #e4c783;
+    outline-offset: 5px;
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .treasure-chest,
+    .treasure-reveal,
+    .treasure-chest.is-open .chest-visual,
+    .treasure-chest .chest-lid,
+    .treasure-chest .chest-lock,
+    .treasure-chest .chest-body {
+        transition: none;
+        animation: none;
+    }
+}
+
+/* ========================================
+   TREASURE CHEST - PROJECT NAME PLATE
+======================================== */
+
+.treasure-chest .chest-visual {
+    position: relative;
+}
+
+.treasure-chest .chest-project-name {
+    position: absolute;
+
+    left: 50%;
+    top: 39%;
+
+    transform: translate(-50%, -50%);
+
+    width: 84%;
+    min-height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 7px;
+    box-sizing: border-box;
+
+    background: linear-gradient(180deg, #a88952 0%, #72552e 20%, #49351f 60%, #302214 100%);
+
+    border: 2px solid #d0b477;
+    border-radius: 4px;
+
+    color: #fff2d2;
+
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0.015em;
+
+    text-align: center;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
+
+    box-shadow:
+        inset 0 1px 3px rgba(255, 255, 255, 0.25),
+        inset 0 -3px 4px rgba(0, 0, 0, 0.55),
+        0 3px 7px rgba(0, 0, 0, 0.75);
+
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* ========================================
+   THE ABYSS - TREASURE ILLUSION SYSTEM
+   Bubble Dissolve & Restoration
+======================================== */
+
+/* 일루전 대상 상자 */
+.treasure-chest.is-illusion {
+    pointer-events: none;
+    animation: chestIllusionDisappear 0.85s ease forwards;
+}
+
+/* 상자 내부 요소도 함께 흐려짐 */
+.treasure-chest.is-illusion .chest-visual,
+.treasure-chest.is-illusion .chest-number {
+    animation: chestBubbleDissolve 0.85s ease forwards;
+}
+
+/* 상자 분해 */
+@keyframes chestIllusionDisappear {
+    0% {
+        opacity: 1;
+        filter: blur(0);
+    }
+
+    45% {
+        opacity: 0.65;
+        filter: blur(2px);
+    }
+
+    100% {
+        opacity: 0;
+        filter: blur(9px);
+        visibility: hidden;
+    }
+}
+
+/* 기포처럼 흩어지는 느낌 */
+@keyframes chestBubbleDissolve {
+    0% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    35% {
+        transform: scale(1.06);
+        filter: brightness(1.4);
+    }
+
+    100% {
+        transform: scale(0.82);
+        filter: brightness(1.8) blur(7px);
+    }
+}
+
+/* 복원 */
+.treasure-chest.is-restoring {
+    visibility: visible;
+    animation: chestIllusionRestore 0.9s ease both;
+}
+
+@keyframes chestIllusionRestore {
+    0% {
+        opacity: 0;
+        filter: blur(9px);
+    }
+
+    55% {
+        opacity: 0.65;
+        filter: blur(2px);
+    }
+
+    100% {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+/* 접근성 */
+@media (prefers-reduced-motion: reduce) {
+    .treasure-chest.is-illusion,
+    .treasure-chest.is-restoring,
+    .treasure-chest.is-illusion .chest-visual,
+    .treasure-chest.is-illusion .chest-number {
+        animation: none;
+    }
+
+    .treasure-chest.is-illusion {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .treasure-chest.is-restoring {
+        opacity: 1;
+        visibility: visible;
+        filter: none;
+    }
+}
+
+/* ========================================
+   THE ABYSS - ANCIENT RELIC AWAKENING
+   Thumbnail First / Automatic Parchment Unfold
+======================================== */
+
+/* Full-screen relic presentation */
+.treasure-reveal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    height: 100svh;
+
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    border: none;
+    border-radius: 0;
+
+    background: radial-gradient(
+        ellipse at 50% 24%,
+        rgba(125, 91, 39, 0.24),
+        rgba(2, 12, 20, 0.94) 72%
+    );
+
+    box-shadow: none;
+    scrollbar-gutter: stable;
+    animation: none;
+}
+
+/* One vertical stage: thumbnail above, parchment below */
+.relic-stage {
+    position: relative;
+
+    width: min(1000px, 90vw);
+    min-height: 100%;
+    flex: 0 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 28px;
+
+    margin: 0 auto;
+    padding: clamp(38px, 7vh, 76px) 0 90px;
+
+    box-sizing: border-box;
+
+    opacity: 0;
+    transform: translate(var(--relic-origin-x, 0px), var(--relic-origin-y, 0px)) scale(0.15);
+    transform-origin: center center;
+}
+
+/* The complete relic stage rises from the selected chest */
+.treasure-reveal.is-awakening .relic-stage {
+    animation: relicAwakening 1.5s cubic-bezier(0.16, 0.85, 0.25, 1) forwards;
+}
+
+@keyframes relicAwakening {
+    0% {
+        opacity: 0;
+        transform: translate(var(--relic-origin-x), var(--relic-origin-y)) scale(0.15);
+        filter: brightness(3);
+    }
+
+    45% {
+        opacity: 1;
+        filter: brightness(1.8);
+    }
+
+    75% {
+        transform: translate(0, -18px) scale(1.025);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+        filter: brightness(1);
+    }
+}
+
+/* Project thumbnail - stays completely above the parchment */
+.relic-thumbnail {
+    position: relative;
+    z-index: 3;
+
+    width: min(760px, 88vw);
+    max-width: 100%;
+    flex: 0 0 auto;
+
+    margin: 0 auto;
+
+    opacity: 0;
+    transform: translateY(75px) scale(0.92);
+}
+
+.treasure-reveal.is-awakening .relic-thumbnail {
+    animation: relicCardRise 1s 0.2s cubic-bezier(0.2, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes relicCardRise {
+    0% {
+        opacity: 0;
+        transform: translateY(75px) scale(0.92);
+    }
+
+    75% {
+        opacity: 1;
+        transform: translateY(-5px) scale(1.01);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Do not crop the original card, image, title, or description */
+.relic-thumbnail .work-card,
+.relic-thumbnail .treasure-project-card {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 0 auto;
+    overflow: visible;
+}
+
+.relic-thumbnail .work-card img {
+    max-width: 100%;
+}
+
+/* ========================================
+   LARGE ANCIENT PARCHMENT
+======================================== */
+
+.relic-scroll {
+    position: relative;
+    z-index: 2;
+
+    width: min(920px, 86vw);
+    max-width: 100%;
+    flex: 0 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    margin: 0 auto;
+
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* The parchment begins unfolding only after the thumbnail settles */
+.treasure-reveal.has-scroll-open .relic-scroll {
+    visibility: visible;
+    animation: relicScrollAppear 0.45s ease-out forwards;
+}
+
+@keyframes relicScrollAppear {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Top and bottom scroll rods */
+.relic-scroll-top,
+.relic-scroll-bottom {
+    position: relative;
+    z-index: 3;
+
+    width: calc(100% + 34px);
+    height: 25px;
+    flex: 0 0 25px;
+    align-self: center;
+
+    border: 1px solid rgba(74, 48, 22, 0.9);
+    border-radius: 13px;
+
+    background:
+        radial-gradient(ellipse at 18% 25%, rgba(255, 239, 190, 0.7), transparent 28%),
+        linear-gradient(180deg, #f1d99f 0%, #b58b4b 25%, #765126 58%, #3d2a19 100%);
+
+    box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.55),
+        inset 0 2px 4px rgba(255, 238, 188, 0.65),
+        inset 0 -3px 5px rgba(39, 23, 10, 0.65);
+}
+
+.relic-scroll-top::before,
+.relic-scroll-bottom::before {
+    content: "";
+    position: absolute;
+    inset: 5px 12px;
+
+    border-top: 1px solid rgba(255, 232, 174, 0.5);
+    border-bottom: 1px solid rgba(52, 34, 16, 0.55);
+    border-radius: inherit;
+}
+
+/* Paper is full-size from the beginning but visually rolled shut.
+   scaleY animates from the top edge, creating the downward unfurl. */
+.relic-scroll-paper {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    height: min(76vh, 920px);
+    min-height: 620px;
+    flex: 0 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    padding: 34px clamp(24px, 5vw, 64px) 48px;
+    box-sizing: border-box;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    color: #49351f;
+
+    background:
+        /* Faint nautical-chart contour lines, kept beneath the project media. */
+        repeating-radial-gradient(
+            ellipse at 17% 23%,
+            transparent 0 27px,
+            rgba(91, 68, 39, 0.075) 28px 29px,
+            transparent 30px 45px
+        ),
+        repeating-radial-gradient(
+            ellipse at 83% 69%,
+            transparent 0 32px,
+            rgba(91, 68, 39, 0.065) 33px 34px,
+            transparent 35px 53px
+        ),
+        radial-gradient(ellipse at 8% 12%, rgba(93, 57, 24, 0.17), transparent 22%),
+        radial-gradient(ellipse at 92% 83%, rgba(105, 66, 29, 0.18), transparent 24%),
+        radial-gradient(ellipse at 48% 48%, rgba(255, 246, 214, 0.38), transparent 65%),
+        repeating-linear-gradient(2deg, rgba(92, 62, 31, 0.035) 0 1px, transparent 1px 5px),
+        linear-gradient(
+            100deg,
+            #94764a 0%,
+            #c9ad78 5%,
+            #e6d4a8 16%,
+            #d9c392 50%,
+            #eadbb4 84%,
+            #b99a66 96%,
+            #80613a 100%
+        );
+
+    border-left: 1px solid rgba(77, 51, 25, 0.75);
+    border-right: 1px solid rgba(77, 51, 25, 0.75);
+
+    box-shadow:
+        inset 0 0 35px rgba(70, 43, 17, 0.24),
+        inset 0 0 7px rgba(255, 245, 211, 0.45),
+        0 12px 30px rgba(0, 0, 0, 0.34);
+
+    transform: scaleY(0);
+    transform-origin: center top;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(91, 66, 36, 0.65) rgba(99, 74, 43, 0.12);
+}
+
+/* Irregular, worn parchment edges */
+.relic-scroll-paper::before,
+.relic-scroll-paper::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 13px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.relic-scroll-paper::before {
+    top: 0;
+    background:
+        linear-gradient(180deg, rgba(70, 45, 20, 0.25), transparent),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 18px,
+            rgba(91, 59, 27, 0.18) 19px 21px,
+            transparent 22px 39px
+        );
+    clip-path: polygon(
+        0 0,
+        4% 24%,
+        8% 8%,
+        13% 30%,
+        19% 10%,
+        25% 25%,
+        31% 7%,
+        38% 28%,
+        45% 12%,
+        52% 27%,
+        59% 8%,
+        66% 25%,
+        73% 10%,
+        80% 29%,
+        87% 7%,
+        93% 24%,
+        100% 0
+    );
+}
+
+.relic-scroll-paper::after {
+    bottom: 0;
+    background: linear-gradient(0deg, rgba(70, 45, 20, 0.22), transparent);
+    clip-path: polygon(
+        0 100%,
+        5% 72%,
+        11% 94%,
+        18% 70%,
+        25% 91%,
+        33% 73%,
+        41% 96%,
+        49% 72%,
+        57% 91%,
+        65% 70%,
+        73% 94%,
+        81% 73%,
+        89% 91%,
+        95% 70%,
+        100% 100%
+    );
+}
+
+/* Automatic downward unfolding */
+.treasure-reveal.has-scroll-open .relic-scroll-paper {
+    animation: parchmentUnroll 1.45s cubic-bezier(0.2, 0.78, 0.22, 1) 0.12s forwards;
+}
+
+@keyframes parchmentUnroll {
+    0% {
+        transform: scaleY(0);
+        filter: brightness(1.8);
+    }
+
+    68% {
+        transform: scaleY(1.025);
+        filter: brightness(1.08);
+    }
+
+    100% {
+        transform: scaleY(1);
+        filter: brightness(1);
+    }
+}
+
+/* BACK TO WORK - fixed at the upper-right of the parchment */
+.treasure-back {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+
+    align-self: flex-end;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 38px;
+    margin: 0 0 22px auto;
+    padding: 9px 14px;
+
+    border: 1px solid rgba(83, 58, 29, 0.55);
+    border-radius: 2px;
+
+    background: rgba(224, 207, 166, 0.82);
+    color: #49351f;
+
+    font:
+        11px/1 "DM Mono",
+        monospace;
+    letter-spacing: 0.12em;
+
+    cursor: pointer;
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 249, 224, 0.65),
+        0 2px 6px rgba(72, 48, 22, 0.15);
+
+    transition:
+        color 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.treasure-back span {
+    font-size: 14px;
+    transition: transform 0.25s ease;
+}
+
+.treasure-back:hover {
+    color: #21180f;
+    background: rgba(244, 229, 192, 0.96);
+    border-color: rgba(65, 43, 20, 0.85);
+    transform: translateY(-2px);
+}
+
+.treasure-back:hover span {
+    transform: translateX(-3px);
+}
+
+/* Detail content area inside the parchment */
+.relic-scroll-content {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    min-height: 480px;
+    height: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+
+    box-sizing: border-box;
+}
+
+.relic-record-label {
+    display: block;
+
+    margin: 0 0 4px;
+
+    color: rgba(69, 47, 25, 0.72);
+    font:
+        11px/1.5 "DM Mono",
+        monospace;
+    letter-spacing: 0.2em;
+    text-align: center;
+}
+
+.relic-project-detail {
+    width: 100%;
+    min-height: 420px;
+    height: auto;
+    color: #49351f;
+}
+
+/* Closing transition */
+.treasure-reveal.is-closing .relic-stage {
+    animation: relicReturn 0.7s ease-in forwards;
+}
+
+.treasure-reveal.is-closing .relic-scroll-paper {
+    transform-origin: center top;
+    animation: parchmentRollUp 0.45s ease-in forwards;
+}
+
+@keyframes parchmentRollUp {
+    to {
+        transform: scaleY(0);
+        opacity: 0.35;
+    }
+}
+
+@keyframes relicReturn {
+    to {
+        opacity: 0;
+        transform: translateY(100px) scale(0.2);
+        filter: blur(8px);
+    }
+}
+
+/* Tablet viewing: preserve the vertical layout and readable parchment */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .treasure-reveal {
+        padding-inline: 18px;
+        box-sizing: border-box;
+    }
+
+    .relic-stage {
+        width: min(900px, 94vw);
+        gap: 22px;
+        padding-top: 42px;
+    }
+
+    .relic-thumbnail {
+        width: min(700px, 88vw);
+    }
+
+    .relic-scroll {
+        width: min(840px, 90vw);
+    }
+
+    .relic-scroll-paper {
+        height: 68vh;
+        min-height: 540px;
+        padding: 28px 34px 38px;
+    }
+}
+
+/* Keyboard focus */
+.treasure-back:focus-visible {
+    outline: 2px solid #765126;
+    outline-offset: 4px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .treasure-reveal.is-awakening .relic-stage,
+    .treasure-reveal.is-awakening .relic-thumbnail,
+    .treasure-reveal.has-scroll-open .relic-scroll,
+    .treasure-reveal.has-scroll-open .relic-scroll-paper,
+    .treasure-reveal.is-closing .relic-stage,
+    .treasure-reveal.is-closing .relic-scroll-paper {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+    }
+
+    .treasure-reveal.has-scroll-open .relic-scroll-paper {
+        transform: scaleY(1);
+    }
+
+    .treasure-back,
+    .treasure-back span {
+        transition: none;
+    }
+}
+
+/* ========================================
+   THE ABYSS - PARCHMENT DETAIL CONTENT
+   Existing project detail renderer inside the scroll
+======================================== */
+.relic-project-detail .page-shell {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    color: #49351f;
+}
+
+.relic-project-detail .page-topline,
+.relic-project-detail .eyebrow,
+.relic-project-detail .page-number,
+.relic-project-detail .section-kicker,
+.relic-project-detail .section-heading h2,
+.relic-project-detail .section-heading p,
+.relic-project-detail .detail-meta,
+.relic-project-detail .detail-meta span,
+.relic-project-detail .detail-hero h1,
+.relic-project-detail .lead,
+.relic-project-detail .panel-label,
+.relic-project-detail .panel-copy {
+    color: #49351f !important;
+}
+
+.relic-project-detail .page-topline {
+    border-color: rgba(73, 53, 31, 0.22);
+}
+
+.relic-project-detail .panel {
+    background: rgba(255, 248, 225, 0.58);
+    border-color: rgba(93, 63, 31, 0.24);
+    box-shadow: 0 8px 22px rgba(75, 48, 19, 0.08);
+}
+
+.relic-project-detail .detail-hero,
+.relic-project-detail .detail-section {
+    color: #49351f;
+}
+
+.relic-project-detail .skill-chip {
+    color: #49351f;
+    background: rgba(111, 78, 38, 0.08);
+    border-color: rgba(93, 63, 31, 0.24);
+}
+
+.relic-project-detail .back-link {
+    color: #654522;
+    border-color: rgba(93, 63, 31, 0.34);
+}
+
+.relic-project-detail img {
+    max-width: 100%;
+}
+
+.relic-project-detail iframe,
+.relic-project-detail video {
+    max-width: 100%;
+}
+
+/* Thumbnail above the parchment is display-only, never a navigation link. */
+.relic-thumbnail .work-card {
+    cursor: default;
+}
+
+/* ========================================
+   THE ABYSS - TREASURE DETAIL FINAL LAYOUT
+   Append after the existing treasure-chest CSS
+======================================== */
+
+/* Two-column detail stage: left information / right parchment results */
+.treasure-reveal .relic-stage {
+    width: min(1500px, 96vw);
+    min-height: 82vh;
+    display: grid;
+    grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr);
+    align-items: start;
+    justify-content: stretch;
+    gap: clamp(22px, 3vw, 48px);
+    padding: clamp(30px, 5vh, 58px) 0 70px;
+    margin: 0 auto;
+}
+
+.treasure-reveal.is-awakening .relic-stage {
+    animation: relicAwakening 1.5s cubic-bezier(0.16, 0.85, 0.25, 1) forwards;
+}
+
+.relic-left-column {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+}
+
+.relic-left-column .relic-thumbnail {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    opacity: 0;
+    transform: translateY(45px) scale(0.96);
+}
+
+.treasure-reveal.is-awakening .relic-left-column .relic-thumbnail {
+    animation: relicCardRise 1s 0.2s cubic-bezier(0.2, 0.8, 0.25, 1) forwards;
+}
+
+.relic-thumbnail .work-card {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    overflow: hidden;
+}
+
+.relic-thumbnail .work-card-body {
+    padding: 18px 20px;
+}
+
+.relic-thumbnail .work-card h3 {
+    font-size: clamp(18px, 1.7vw, 25px);
+    line-height: 1.25;
+}
+
+.relic-thumbnail .work-card p {
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.relic-side-info {
+    min-width: 0;
+    color: rgba(235, 244, 249, 0.9);
+}
+
+.relic-work-note {
+    padding: 22px 22px 36px;
+    margin: 0;
+    border: 1px solid rgba(155, 199, 215, 0.2);
+    border-radius: 8px;
+    background: linear-gradient(145deg, rgba(10, 31, 43, 0.88), rgba(4, 16, 25, 0.94));
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.045),
+        0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+.relic-work-note .relic-side-kicker {
+    display: block;
+    margin-bottom: 10px;
+    color: #83b9ca;
+    font:
+        10px/1.5 "DM Mono",
+        monospace;
+    letter-spacing: 0.17em;
+}
+
+.relic-work-note h3 {
+    margin: 0 0 14px;
+    color: #eef8fb;
+    font-size: clamp(18px, 1.6vw, 23px);
+    letter-spacing: 0.08em;
+}
+
+.relic-work-note p {
+    margin: 0;
+    color: rgba(225, 238, 244, 0.86);
+    font-size: clamp(13px, 1.05vw, 15px);
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+}
+
+/* Live website shortcuts between WORK NOTE and project navigation */
+.relic-project-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 18px 0 20px;
+    padding: 15px 14px 14px;
+    border: 1px solid rgba(145, 107, 61, 0.28);
+    border-radius: 4px;
+    background: linear-gradient(135deg, rgba(244, 230, 199, 0.48), rgba(220, 195, 151, 0.2));
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 4px 12px rgba(48, 34, 18, 0.06);
+}
+
+.relic-project-links__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.relic-project-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 42px;
+    padding: 0 13px;
+    color: #f5e8cf;
+    background: linear-gradient(135deg, #76542e, #49331f);
+    border: 1px solid rgba(116, 78, 39, 0.65);
+    border-radius: 3px;
+    font:
+        600 10px/1.4 "DM Mono",
+        monospace;
+    letter-spacing: 0.055em;
+    text-decoration: none;
+    box-shadow: 0 3px 9px rgba(49, 31, 13, 0.16);
+    transition:
+        background 0.22s ease,
+        transform 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+.relic-project-link:hover {
+    color: #fff4df;
+    background: linear-gradient(135deg, #967044, #65451f);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(49, 31, 13, 0.22);
+}
+
+.relic-project-link span:last-child {
+    flex: 0 0 auto;
+    font-size: 14px;
+}
+
+.relic-project-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 18px 0 0;
+}
+
+.relic-project-navigation button {
+    min-height: 42px;
+    flex: 1 1 0;
+    padding: 10px 12px;
+    border: 1px solid rgba(143, 190, 207, 0.32);
+    border-radius: 4px;
+    background: rgba(8, 28, 40, 0.76);
+    color: #d8edf4;
+    font:
+        10px/1.3 "DM Mono",
+        monospace;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.relic-project-navigation button:hover {
+    transform: translateY(-2px);
+    border-color: rgba(143, 210, 232, 0.72);
+    background: rgba(18, 55, 72, 0.9);
+}
+
+/* Parchment occupies the right column and contains results only */
+.treasure-reveal .relic-scroll {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    align-self: stretch;
+}
+
+.treasure-reveal .relic-scroll-paper {
+    height: auto;
+    min-height: min(82vh, 620px);
+    padding: 22px clamp(18px, 2.5vw, 34px) 38px;
+    overflow: visible;
+    border-radius: 2px 4px 3px 2px / 4px 2px 5px 3px;
+}
+
+.treasure-reveal .relic-scroll-content {
+    min-height: 0;
+    height: auto;
+    gap: 0;
+}
+
+.treasure-reveal .relic-project-detail {
+    min-height: 0;
+    height: auto;
+}
+
+/* Results: one item uses the full parchment width; multiple items use two columns */
+.relic-results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(16px, 2vw, 26px);
+    width: 100%;
+}
+
+.relic-results-grid.is-single {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.relic-result {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    color: #49351f;
+}
+
+.relic-result__caption {
+    margin: 0 0 10px;
+    color: rgba(65, 43, 22, 0.82);
+    font:
+        11px/1.5 "DM Mono",
+        monospace;
+    letter-spacing: 0.08em;
+    overflow-wrap: anywhere;
+}
+
+.relic-result > img,
+.relic-result > video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    border: 1px solid rgba(83, 59, 31, 0.22);
+    background: rgba(255, 249, 230, 0.28);
+}
+
+.relic-result--website {
+    min-width: 0;
+}
+
+.relic-desktop-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1280 / 900;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(70, 49, 27, 0.35);
+    box-shadow: 0 5px 15px rgba(50, 32, 13, 0.18);
+}
+
+.relic-desktop-frame iframe {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 1280px;
+    height: 900px;
+    max-width: none;
+    border: 0;
+    display: block;
+    background: #fff;
+    transform-origin: top left;
+}
+
+.relic-results-empty {
+    padding: 42px 18px;
+    color: rgba(73, 53, 31, 0.72);
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Reverse the unroll without hiding the open parchment first */
+.treasure-reveal.is-rolling-up .relic-scroll-paper {
+    transform-origin: center top;
+    animation: parchmentRollUp 0.68s cubic-bezier(0.55, 0.05, 0.8, 0.35) forwards;
+    pointer-events: none;
+}
+
+.treasure-reveal.is-rolling-up .relic-scroll-top,
+.treasure-reveal.is-rolling-up .relic-scroll-bottom {
+    filter: brightness(0.88);
+}
+
+@keyframes parchmentRollUp {
+    0% {
+        transform: scaleY(1);
+        opacity: 1;
+        filter: brightness(1);
+    }
+    55% {
+        transform: scaleY(0.38);
+        opacity: 0.94;
+        filter: brightness(0.9);
+    }
+    100% {
+        transform: scaleY(0);
+        opacity: 0.35;
+        filter: brightness(0.78);
+    }
+}
+
+@media (max-width: 767px) {
+    .treasure-reveal .relic-stage {
+        width: min(760px, 92vw);
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+        padding-top: 28px;
+    }
+
+    .relic-left-column {
+        width: min(100%, 620px);
+        margin: 0 auto;
+    }
+
+    .treasure-reveal .relic-scroll-paper {
+        height: auto;
+        min-height: 68vh;
+        overflow: visible;
+    }
+}
+
+@media (max-width: 600px) {
+    .relic-results-grid,
+    .relic-results-grid.is-single {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .relic-project-navigation button {
+        font-size: 9px;
+        letter-spacing: 0.04em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .treasure-reveal.is-rolling-up .relic-scroll-paper {
+        animation-duration: 0.01ms;
+    }
+}
+
+/* ========================================
+   WATER-STYLE CHEST DISSOLVE / REGATHER
+======================================== */
+.treasure-grid .treasure-chest {
+    overflow: visible;
+}
+
+.chest-water-particles {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: block;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.chest-water-particle {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    width: var(--water-size, 6px);
+    height: var(--water-size, 6px);
+    border: 1px solid rgba(190, 239, 255, 0.9);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 32% 28%,
+        rgba(255, 255, 255, 0.98) 0 12%,
+        rgba(190, 239, 255, 0.72) 28%,
+        rgba(69, 174, 215, 0.42) 68%,
+        rgba(40, 130, 177, 0.08) 100%
+    );
+    box-shadow:
+        0 0 8px rgba(102, 209, 255, 0.55),
+        inset 0 0 3px rgba(255, 255, 255, 0.75);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.18);
+    will-change: transform, opacity;
+}
+
+.treasure-chest.is-illusion {
+    animation-duration: 1.12s;
+}
+
+.treasure-chest.is-illusion .chest-water-particle {
+    animation: chestWaterScatter 0.88s var(--water-delay, 0ms) cubic-bezier(0.18, 0.72, 0.2, 1)
+        forwards;
+}
+
+@keyframes chestWaterScatter {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.18);
+    }
+    24% {
+        opacity: 0.96;
+        transform: translate(-50%, -50%) scale(1.08);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--water-x)), calc(-50% + var(--water-y))) scale(0.12);
+    }
+}
+
+.treasure-chest.is-restoring[data-water-dispersed="true"] .chest-water-particle {
+    animation: chestWaterGather 0.78s calc(var(--water-delay, 0ms) * 0.35)
+        cubic-bezier(0.2, 0.78, 0.22, 1) both;
+}
+
+@keyframes chestWaterGather {
+    0% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--water-x)), calc(-50% + var(--water-y))) scale(0.12);
+    }
+    38% {
+        opacity: 0.92;
+        transform: translate(calc(-50% + var(--water-gather-x)), calc(-50% + var(--water-gather-y)))
+            scale(0.82);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.16);
+    }
+}
+
+/* The left-side note exits with the parchment during the return sequence. */
+.treasure-reveal.is-rolling-up .relic-left-column {
+    animation: relicSideReturn 0.62s ease-in forwards;
+    pointer-events: none;
+}
+
+@keyframes relicSideReturn {
+    to {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+        filter: blur(3px);
+    }
+}
+
+.treasure-reveal.is-rolling-up .relic-scroll-top,
+.treasure-reveal.is-rolling-up .relic-scroll-bottom {
+    animation: scrollRodReturn 0.68s ease-in forwards;
+}
+
+@keyframes scrollRodReturn {
+    to {
+        opacity: 0.45;
+        filter: brightness(0.7);
+        transform: scaleX(0.92);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .treasure-chest.is-illusion .chest-water-particle,
+    .treasure-chest.is-restoring[data-water-dispersed="true"] .chest-water-particle,
+    .treasure-reveal.is-rolling-up .relic-left-column,
+    .treasure-reveal.is-rolling-up .relic-scroll-top,
+    .treasure-reveal.is-rolling-up .relic-scroll-bottom {
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* ========================================
+   HEADER CLEARANCE - PROJECT DETAIL OVERLAY
+   Keep the thumbnail and parchment below the fixed 92px site header.
+======================================== */
+.treasure-reveal .relic-stage {
+    /* Header is fixed at 92px; add breathing room beneath it. */
+    padding-top: calc(92px + clamp(24px, 3vh, 40px));
+    padding-bottom: 70px;
+    min-height: calc(100svh - 92px);
+    box-sizing: border-box;
+}
+
+/* The reveal itself scrolls as one page, so taller content remains reachable. */
+.treasure-reveal {
+    scroll-padding-top: 116px;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    .treasure-reveal .relic-stage {
+        padding-top: 116px;
+        min-height: calc(100svh - 92px);
+    }
+}
+
+/* THE ABYSS — PARCHMENT INTERNAL SCROLL + FULL-SIZE VERTICAL RESULTS
+   Append this block to the VERY END of asset/css/treasure-chest.css.
+   Keeps the parchment frame fixed while its result area scrolls internally.
+*/
+
+/* Keep the parchment body as a fixed-height flex column. */
+.treasure-reveal .relic-scroll {
+    min-height: 0;
+    align-self: stretch;
+}
+
+.treasure-reveal .relic-scroll-paper {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    min-height: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* Only this inner region scrolls; the parchment rods and BACK button stay put. */
+.treasure-reveal .relic-scroll-content {
+    flex: 1 1 auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-gutter: stable;
+    padding: 12px clamp(10px, 2vw, 24px) 24px;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+.treasure-reveal .relic-project-detail {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    overflow: visible;
+}
+
+/* A vertical banner/event image must retain its natural ratio and readable size.
+   Multiple results are stacked vertically rather than squeezed into two columns. */
+.treasure-reveal .relic-results-grid,
+.treasure-reveal .relic-results-grid.is-multiple {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+    width: 100%;
+}
+
+.treasure-reveal .relic-result {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.treasure-reveal .relic-result > img,
+.treasure-reveal .relic-result > video,
+.treasure-reveal .relic-result__media img,
+.treasure-reveal .relic-result__media video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain;
+    object-position: top center;
+}
+
+/* Keep desktop website previews readable without forcing image artwork to shrink. */
+.treasure-reveal .relic-desktop-frame {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Slightly tighter padding on tablet-sized portfolio review screens. */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .treasure-reveal .relic-scroll-content {
+        padding-inline: 10px;
+    }
+}
+
+/* ========================================
+   THE ABYSS - THUMBNAIL TEXT LEGIBILITY
+   Append to the END of treasure-chest.css
+======================================== */
+
+/* 프로젝트 썸네일 제목: 크기는 아주 조금만 키우고 굵기와 대비 강화 */
+.relic-thumbnail .work-card h3 {
+    font-size: clamp(19px, 1.75vw, 26px);
+    font-weight: 750;
+    line-height: 1.28;
+    color: #f3f8fa;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.42);
+}
+
+/* 썸네일 설명: 크기는 거의 유지하고 글자 두께·명도만 보강 */
+.relic-thumbnail .work-card p {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.7;
+    color: rgba(235, 244, 249, 0.88);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.32);
+}
+
+/* ========================================
+   THE ABYSS - ANCIENT PARCHMENT FINISH
+   Append to the VERY END of treasure-chest.css
+   Adds restrained map fibers, aged stains and worn side edges.
+   Keeps existing parchment animation, layout and content sizing.
+======================================== */
+
+/* Richer antique-map surface: subtle fibers, stains and chart traces */
+.treasure-reveal .relic-scroll-paper {
+    background-color: #d9c392;
+    background-image:
+        /* Fine paper grain */
+        repeating-linear-gradient(7deg, rgba(82, 57, 29, 0.045) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(96deg, rgba(255, 246, 218, 0.12) 0 1px, transparent 1px 7px),
+        /* Uneven age spots */
+        radial-gradient(ellipse at 4% 18%, rgba(91, 54, 24, 0.23), transparent 18%),
+        radial-gradient(ellipse at 96% 28%, rgba(116, 75, 34, 0.17), transparent 21%),
+        radial-gradient(ellipse at 13% 88%, rgba(105, 64, 29, 0.18), transparent 19%),
+        radial-gradient(ellipse at 87% 76%, rgba(85, 55, 28, 0.16), transparent 22%),
+        /* Faint nautical chart / contour marks */
+        repeating-radial-gradient(
+                ellipse at 18% 28%,
+                transparent 0 24px,
+                rgba(92, 69, 39, 0.075) 25px 26px,
+                transparent 27px 43px
+            ),
+        repeating-radial-gradient(
+            ellipse at 82% 72%,
+            transparent 0 31px,
+            rgba(92, 69, 39, 0.06) 32px 33px,
+            transparent 34px 51px
+        ),
+        /* Warm, uneven parchment base */
+        linear-gradient(
+                100deg,
+                #a98a5b 0%,
+                #d0b783 5%,
+                #e5d3a7 17%,
+                #d8c18e 49%,
+                #e9d9b2 82%,
+                #c5a574 96%,
+                #967247 100%
+            );
+
+    /* Softly worn edges without reducing the readable content area */
+    clip-path: polygon(
+        0.5% 0.5%,
+        4% 0.2%,
+        8% 0.65%,
+        14% 0.25%,
+        20% 0.55%,
+        27% 0.2%,
+        34% 0.55%,
+        42% 0.25%,
+        50% 0.6%,
+        58% 0.2%,
+        66% 0.55%,
+        74% 0.25%,
+        82% 0.6%,
+        90% 0.2%,
+        96% 0.55%,
+        99.5% 0.3%,
+        99.7% 7%,
+        99.35% 15%,
+        99.75% 24%,
+        99.4% 34%,
+        99.75% 45%,
+        99.35% 56%,
+        99.7% 67%,
+        99.35% 78%,
+        99.75% 89%,
+        99.4% 96%,
+        99.6% 99.5%,
+        95% 99.7%,
+        89% 99.35%,
+        82% 99.75%,
+        74% 99.4%,
+        66% 99.75%,
+        58% 99.35%,
+        50% 99.7%,
+        42% 99.35%,
+        34% 99.75%,
+        26% 99.4%,
+        18% 99.75%,
+        10% 99.35%,
+        4% 99.7%,
+        0.4% 99.5%,
+        0.25% 92%,
+        0.6% 83%,
+        0.25% 73%,
+        0.65% 62%,
+        0.25% 51%,
+        0.6% 40%,
+        0.25% 29%,
+        0.65% 18%,
+        0.3% 8%
+    );
+
+    border: 0;
+    box-shadow:
+        inset 0 0 42px rgba(69, 43, 18, 0.28),
+        inset 0 0 10px rgba(255, 246, 216, 0.42),
+        inset 9px 0 15px rgba(83, 51, 22, 0.1),
+        inset -9px 0 15px rgba(83, 51, 22, 0.12),
+        0 13px 32px rgba(0, 0, 0, 0.38);
+}
+
+/* Keep the existing top/bottom torn-edge treatment visible above the paper */
+.treasure-reveal .relic-scroll-paper::before {
+    background:
+        linear-gradient(180deg, rgba(65, 42, 20, 0.3), transparent),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 15px,
+            rgba(91, 59, 27, 0.2) 16px 18px,
+            transparent 19px 35px
+        );
+}
+
+/* Aged, slightly darkened fibers along the left and right edges */
+.treasure-reveal .relic-scroll-paper {
+    outline: 1px solid rgba(91, 62, 31, 0.2);
+    outline-offset: -2px;
+}
+
+/* Preserve the parchment's existing reveal and roll-up transforms. */
+
+/* ========================================
+   THE ABYSS - PARCHMENT EDGE SOFTENING
+   Append to the VERY END of treasure-chest.css
+   Removes the overly jagged silhouette while retaining aged texture.
+======================================== */
+
+.treasure-reveal .relic-scroll-paper {
+    /* Restore a calm, mostly straight paper silhouette */
+    clip-path: none !important;
+    border: 1px solid rgba(91, 62, 31, 0.28);
+    border-radius: 3px 4px 3px 2px;
+    outline: none;
+
+    /* Keep the antique-map surface, but soften the heavy edge contrast */
+    box-shadow:
+        inset 0 0 34px rgba(69, 43, 18, 0.19),
+        inset 0 0 9px rgba(255, 246, 216, 0.36),
+        inset 7px 0 12px rgba(83, 51, 22, 0.07),
+        inset -7px 0 12px rgba(83, 51, 22, 0.08),
+        0 12px 28px rgba(0, 0, 0, 0.34);
+}
+
+/* Tone down the torn-edge overlays: subtle worn fibers, not deep wrinkles */
+.treasure-reveal .relic-scroll-paper::before,
+.treasure-reveal .relic-scroll-paper::after {
+    height: 7px;
+    opacity: 0.48;
+}
+
+/* Keep the existing roll/unroll animation untouched. */
