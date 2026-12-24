@@ -128,7 +128,7 @@ const projects = [
             },
             {
                 name: "HUG",
-                url: "https://chanyeop2553-gif.github.io/-HUG-/",
+                url: "https://chanyeop2553-gif.github.io/HUG/",
                 summary:
                     "공공·보증 서비스 톤에 맞춰 개인·기업 보증 안내와 조회/신청 동선을 정리한 작업물입니다.",
                 mediaType: "image",
