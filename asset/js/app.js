@@ -121,7 +121,7 @@ const projects = [
                 name: "SKIN-Rx",
                 url: "https://chanyeop2553-gif.github.io/SKIN-Rx/",
                 summary:
-                    "뷰티·커머스 레이아웃으로 카테고리 메뉴, 기획·추천 섹션, 브랜드/베스트 영역을 구성한 작업물입니다.",
+                    Swiper 라이브러리를 활용한 이미지 슬라이드와 상품 콘텐츠 배치, 카테고리 메뉴 구성 등을 연습한 웹 퍼블리싱 작업물입니다. 다양한 이미지와 콘텐츠를 활용해 화면 구성 및 슬라이드 인터랙션 구현을 경험했습니다.
                 mediaType: "image", // "image" 또는 "video"
                 mediaSrc: "./asset/work/skin-rx-preview.png",
                 caption: "01 / SKIN-Rx — Beauty & Commerce Layout"
